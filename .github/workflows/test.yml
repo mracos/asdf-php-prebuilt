@@ -22,6 +22,9 @@ jobs:
       # at first run; anonymous requests from shared runner IPs hit the rate
       # limit (403), so authenticate the download.
       GITHUB_TOKEN: ${{ github.token }}
+      # The wrapper fetches the latest binary by default, so a new shellcheck
+      # release can fail lint with no code change. Bump deliberately.
+      SHELLCHECKJS_RELEASE: v0.12.0
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
