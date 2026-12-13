@@ -41,7 +41,7 @@ asdf_php_deps_walk() {
     queue=("${queue[@]:1}")
 
     # Dedup
-    if printf '%s\n' "$seen" | grep -Fxq -- "$name"; then
+    if grep -Fxq -- "$name" <<<"$seen"; then
       continue
     fi
     seen="${seen}"$'\n'"${name}"
@@ -109,7 +109,7 @@ asdf_php_deps_walk_ext() {
 
     # Dedup by full identifier (so `foo` and `shivammathur/extensions/foo@8.1`
     # aren't conflated).
-    if printf '%s\n' "$seen" | grep -Fxq -- "$full"; then
+    if grep -Fxq -- "$full" <<<"$seen"; then
       continue
     fi
     seen="${seen}"$'\n'"${full}"
@@ -117,7 +117,7 @@ asdf_php_deps_walk_ext() {
     # Skip anything explicitly opted out (usually deps already staged
     # from the base PHP install — no need to re-fetch).
     name="${full##*/}"
-    if [[ -n "$skip_set" ]] && printf '%s\n' "$skip_set" | grep -Fxq -- "$name"; then
+    if [[ -n "$skip_set" ]] && grep -Fxq -- "$name" <<<"$skip_set"; then
       continue
     fi
 

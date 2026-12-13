@@ -344,7 +344,7 @@ cmd_install() {
       "inspect with: otool -L ${ext_dir}/${name}.so"
   fi
 
-  if ! printf '%s\n' "$m_out" | grep -qiE "^${name}$"; then
+  if ! grep -qiE "^${name}$" <<<"$m_out"; then
     _fail_install "${name}.so was enabled but php -m doesn't list it"
   fi
 
