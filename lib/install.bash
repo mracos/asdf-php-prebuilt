@@ -396,7 +396,7 @@ asdf_php_install_verify() {
   local out got
   out="$("$php" --version 2>&1)" \
     || asdf_php_die "php --version exited non-zero: $out"
-  got="$(printf '%s\n' "$out" | grep -m1 '^PHP ' || true)"
+  got="$(grep -m1 '^PHP ' <<<"$out" || true)"
   [[ -n "$got" ]] || asdf_php_die "php --version produced no version line: $out"
   if [[ "$got" != *"$want"* ]]; then
     asdf_php_die "php --version reports unexpected version: $got (wanted $want)"
